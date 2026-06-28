@@ -1,0 +1,51 @@
+{
+  "name": "agentish",
+  "version": "0.2.0",
+  "description": "A fast terminal coding agent with plugins, MCP, and Claude Code compatibility",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "ish": "dist/main.js"
+  },
+  "main": "dist/main.js",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "keywords": [
+    "cli",
+    "coding-agent",
+    "ai",
+    "terminal",
+    "agent",
+    "mcp",
+    "plugins",
+    "claude",
+    "developer-tools"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/junioralive/ish-cli.git",
+    "directory": "apps/cli"
+  },
+  "bugs": {
+    "url": "https://github.com/junioralive/ish-cli/issues"
+  },
+  "homepage": "https://github.com/junioralive/ish-cli#readme",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+    "prebuild": "npm run clean --silent",
+    "dev": "tsx src/main.ts",
+    "build": "tsc -p tsconfig.json",
+    "postbuild": "node -e \"require('node:fs').chmodSync('dist/main.js', 0o755)\"",
+    "prepublishOnly": "node ../../scripts/prepublish.mjs"
+  },
+  "dependencies": {
+    "agentish-ui": "^0.2.0",
+    "@vscode/ripgrep": "^1.18.0"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "name": "ish-workspace",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Monorepo for ish - a terminal coding agent",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/junioralive/ish-cli.git"
+  },
+  "bugs": {
+    "url": "https://github.com/junioralive/ish-cli/issues"
+  },
+  "homepage": "https://github.com/junioralive/ish-cli#readme",
+  "type": "module",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "ish": "npm run build -w agentish-ui --silent && tsx apps/cli/src/main.ts",
+    "demo": "npm run build -w agentish-ui --silent && tsx apps/cli/src/main.ts demo:motion",
+    "pretest": "npm run build",
+    "test": "npm run test:run",
+    "test:run": "node --import tsx --test packages/ui/test/*.test.ts apps/cli/test/*.test.ts apps/cli/test/integration/*.test.ts",
+    "test:integration": "node --import tsx --test apps/cli/test/integration/*.test.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "npm run build -w agentish-ui && npm run build -w agentish",
+    "verify": "npm run build && npm run typecheck && npm run test:run",
+    "publish:npm": "npm run build && npm publish -w agentish-ui && npm publish -w agentish"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

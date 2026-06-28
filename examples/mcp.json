@@ -1,0 +1,12 @@
+{
+  "servers": {
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/Users/you/project"],
+      "policyAction": "read",
+      "toolPolicies": {
+        "write_file": "write"
+      }
+    }
+  }
+}

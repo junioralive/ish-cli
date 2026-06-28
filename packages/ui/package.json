@@ -1,0 +1,36 @@
+{
+  "name": "agentish-ui",
+  "version": "0.2.0",
+  "description": "Terminal UI components for ish",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/junioralive/ish-cli.git",
+    "directory": "packages/ui"
+  },
+  "bugs": {
+    "url": "https://github.com/junioralive/ish-cli/issues"
+  },
+  "homepage": "https://github.com/junioralive/ish-cli#readme",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+    "prebuild": "npm run clean --silent",
+    "build": "tsc -p tsconfig.json",
+    "prepublishOnly": "node ../../scripts/prepublish.mjs"
+  }
+}
